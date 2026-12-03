@@ -1,0 +1,130 @@
+{
+  "title": "Solar Savings",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Solar Savings einrichten",
+        "description": "Wähle die Sensoren aus, mit denen die kumulierte Ersparnis durch die Solaranlage berechnet wird. Energiesensoren sollten kWh-Zähler sein. Preissensoren sollten den aktuellen Bezugs- bzw. Einspeisepreis pro kWh in deiner eingestellten Währung liefern. Das Abrechnungsintervall wird in Sekunden angegeben: Die angesammelte Energie wird einmal pro Intervall bewertet und zusätzlich bei jeder Änderung des Bezugs- oder Einspeisetarifs, und zwar mit dem Tarif, der vor der Änderung galt. Mit 0 wird die Energie bei jeder Sensoraktualisierung bewertet. Ohne den optionalen Akku-Abschnitt gilt als Eigenverbrauch die erzeugte Energie, die nicht eingespeist wurde. Ein Sensor für den Netzbezug wird dann nicht benötigt.",
+        "data": {
+          "name": "Name",
+          "solar_energy_sensor": "Sensor für die Solarerzeugung",
+          "import_price_sensor": "Sensor für den Bezugspreis",
+          "export_energy_sensor": "Sensor für die eingespeiste Energie",
+          "export_price_sensor": "Sensor für den Einspeisepreis",
+          "accounting_interval": "Abrechnungsintervall"
+        },
+        "sections": {
+          "battery": {
+            "name": "Akku erfassen (optional)",
+            "description": "Wähle alle drei Sensoren aus, um zusätzlich einen Heimspeicher zu berücksichtigen, oder lass alle leer. Mit ihnen vergleicht die Integration, was du tatsächlich bezahlt hast, mit zwei gedachten Häusern: eines mit Solaranlage, aber ohne Akku, und eines mit keinem von beiden. So wird die Ersparnis in einen Solar- und einen Akku-Anteil aufgeteilt, und es wird nicht mehr angenommen, dass alles, was der Zähler eingespeist hat, von der Solaranlage stammt. Die Akku-Energie wird über das Abrechnungsintervall zugeordnet. Dieses Zeitfenster muss daher mindestens so lang sein wie das Aktualisierungsintervall des langsamsten dieser Zähler. Ein Eintrag mit Akku rechnet frühestens alle 60 Sekunden ab.",
+            "data": {
+              "grid_import_energy_sensor": "Sensor für den Netzbezug",
+              "battery_charge_energy_sensor": "Sensor für die in den Akku geladene Energie",
+              "battery_discharge_energy_sensor": "Sensor für die aus dem Akku entladene Energie"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "duplicate_entity": "Jeder ausgewählte Sensor darf nur einmal vorkommen.",
+      "entity_not_found": "Mindestens eine der ausgewählten Entitäten wurde nicht gefunden.",
+      "incomplete_battery_selection": "Wähle alle drei Sensoren für die Akku-Erfassung aus oder keinen davon."
+    },
+    "abort": {
+      "already_configured": "Diese Energiezähler sind bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Solar Savings konfigurieren",
+        "description": "Ändere die Sensoren, mit denen die kumulierte Ersparnis durch die Solaranlage berechnet wird. Das Abrechnungsintervall wird in Sekunden angegeben: Die angesammelte Energie wird einmal pro Intervall bewertet und zusätzlich bei jeder Änderung des Bezugs- oder Einspeisetarifs, und zwar mit dem Tarif, der vor der Änderung galt. Mit 0 wird die Energie bei jeder Sensoraktualisierung bewertet. Wenn du die optionalen Akku-Sensoren hinzufügst oder entfernst, ändert sich, welche Ersparnis-Sensoren dieser Eintrag bereitstellt.",
+        "data": {
+          "name": "Name",
+          "solar_energy_sensor": "Sensor für die Solarerzeugung",
+          "import_price_sensor": "Sensor für den Bezugspreis",
+          "export_energy_sensor": "Sensor für die eingespeiste Energie",
+          "export_price_sensor": "Sensor für den Einspeisepreis",
+          "accounting_interval": "Abrechnungsintervall"
+        },
+        "sections": {
+          "battery": {
+            "name": "Akku erfassen (optional)",
+            "description": "Wähle alle drei Sensoren aus, um zusätzlich einen Heimspeicher zu berücksichtigen, oder lass alle leer. Mit ihnen vergleicht die Integration, was du tatsächlich bezahlt hast, mit zwei gedachten Häusern: eines mit Solaranlage, aber ohne Akku, und eines mit keinem von beiden. So wird die Ersparnis in einen Solar- und einen Akku-Anteil aufgeteilt, und es wird nicht mehr angenommen, dass alles, was der Zähler eingespeist hat, von der Solaranlage stammt. Die Akku-Energie wird über das Abrechnungsintervall zugeordnet. Dieses Zeitfenster muss daher mindestens so lang sein wie das Aktualisierungsintervall des langsamsten dieser Zähler. Ein Eintrag mit Akku rechnet frühestens alle 60 Sekunden ab.",
+            "data": {
+              "grid_import_energy_sensor": "Sensor für den Netzbezug",
+              "battery_charge_energy_sensor": "Sensor für die in den Akku geladene Energie",
+              "battery_discharge_energy_sensor": "Sensor für die aus dem Akku entladene Energie"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "duplicate_entity": "Jeder ausgewählte Sensor darf nur einmal vorkommen.",
+      "entity_not_found": "Mindestens eine der ausgewählten Entitäten wurde nicht gefunden.",
+      "incomplete_battery_selection": "Wähle alle drei Sensoren für die Akku-Erfassung aus oder keinen davon."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "self_consumption_savings": {
+        "name": "Ersparnis durch Eigenverbrauch"
+      },
+      "export_revenue": {
+        "name": "Einspeiseerlös"
+      },
+      "solar_savings": {
+        "name": "Solar-Ersparnis"
+      },
+      "battery_savings": {
+        "name": "Akku-Ersparnis"
+      },
+      "total_savings": {
+        "name": "Gesamtersparnis"
+      },
+      "actual_cost": {
+        "name": "Tatsächliche Netzkosten"
+      },
+      "cost_without_battery": {
+        "name": "Netzkosten ohne Akku"
+      },
+      "cost_without_battery_and_solar": {
+        "name": "Netzkosten ohne Akku und Solar"
+      },
+      "virtual_import_without_battery": {
+        "name": "Netzbezug ohne Akku"
+      },
+      "virtual_export_without_battery": {
+        "name": "Einspeisung ohne Akku"
+      },
+      "virtual_import_without_solar": {
+        "name": "Netzbezug ohne Akku und Solar"
+      }
+    }
+  },
+  "services": {
+    "set_value": {
+      "name": "Gespeicherten Wert setzen",
+      "description": "Überschreibt die gespeicherte kumulierte Summe eines Solar-Savings-Sensors, zum Beispiel um die Ersparnis aus einem früheren System zu übernehmen oder angesammelte Abweichungen zu korrigieren.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Die neue kumulierte Summe: ein Betrag in der eingestellten Währung für die Geld-Sensoren oder kWh für die virtuellen Energiezähler."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_set_derived_value": {
+      "message": "{entity_id} wird aus den anderen Solar-Savings-Summen berechnet und kann nicht direkt gesetzt werden. Setze stattdessen die Summen, aus denen er berechnet wird."
+    },
+    "invalid_value": {
+      "message": "„{value}“ ist kein gültiger Betrag. Gib eine endliche Zahl in der eingestellten Währung an."
+    },
+    "negative_energy_value": {
+      "message": "{entity_id} zählt Energie und kann nicht auf einen negativen Wert gesetzt werden."
+    }
+  }
+}
